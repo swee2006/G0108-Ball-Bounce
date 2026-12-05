@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0108: Ball Bounce — Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="arcade-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar" aria-label="Game HUD">
+      <div class="hud-brand">
+        <span class="badge-id">G0108</span>
+        <div class="brand-text">
+          <h1>BALL BOUNCE</h1>
+          <span class="meta-tag">ARCADE &bull; HARD</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card">
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value" id="hud-level">1 / 2</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">OBJECTIVE</span>
+          <span class="stat-value accent-cyan" id="hud-objective">STEP 1: 0/3</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value accent-gold" id="hud-score">0000</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="hud-time">00.0s</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">STATE</span>
+          <span class="stat-value state-pill" id="hud-state">READY</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-sound" class="btn btn-ghost" type="button" title="Toggle Sound (M)">
+          <span id="sound-icon">SFX: ON</span>
+        </button>
+        <button id="btn-restart" class="btn btn-primary" type="button" title="Restart Current Level (R)">
+          Restart
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen 2D Canvas Stage -->
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="960" height="580" aria-label="Ball Bounce Arcade Canvas"></canvas>
+
+      <!-- State Overlays (Title, Level Clear, Lose, Victory) -->
+      <div id="overlay" class="overlay visible" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <div class="overlay-kicker" id="overlay-kicker">G0108 &bull; HARD ARCADE</div>
+          <h2 id="overlay-title">BALL BOUNCE</h2>
+          <p id="overlay-desc">
+            Keep the bouncing ball alive while platforms move unpredictably.
+            Clear both levels without falling into the void or touching hazards.
+          </p>
+
+          <div class="overlay-metrics" id="overlay-metrics" hidden>
+            <div class="metric-item">
+              <span class="metric-label">FINAL SCORE</span>
+              <span class="metric-val" id="metric-score">0</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">TIME</span>
+              <span class="metric-val" id="metric-time">0.0s</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">BOUNCES</span>
+              <span class="metric-val" id="metric-bounces">0</span>
+            </div>
+          </div>
+
+          <div class="level-picker" id="level-picker">
+            <button class="btn btn-secondary active" id="pick-l1" type="button" data-level="1">
+              Level 1: Two-Step
+            </button>
+            <button class="btn btn-secondary" id="pick-l2" type="button" data-level="2">
+              Level 2: Dual Targets
+            </button>
+          </div>
+
+          <div class="overlay-actions">
+            <button id="btn-start" class="btn btn-cta" type="button">Start Level 1</button>
+            <button id="btn-next" class="btn btn-cta" type="button" hidden>Continue to Level 2</button>
+          </div>
+
+          <div class="controls-strip">
+            <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> Steer</span>
+            <span><kbd>&darr;</kbd> or <kbd>S</kbd> Fast Drop</span>
+            <span><kbd>R</kbd> Quick Restart</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Touch / Quick Status Footer -->
+    <footer class="footer-bar">
+      <div class="footer-hint" id="footer-hint">
+        Level 1: Charge Step 1 &amp; Step 2 cores while dodging static obstacles.
+      </div>
+      <div class="touch-controls" aria-label="Touch Controls">
+        <button class="touch-btn" id="touch-left" type="button">&larr;</button>
+        <button class="touch-btn" id="touch-drop" type="button">&darr; DROP</button>
+        <button class="touch-btn" id="touch-right" type="button">&rarr;</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
